@@ -72,8 +72,7 @@ export default function HomePage() {
         <RamadanScene />
         <header className="site-header page-container">
           <a className="brand-lockup" href="#top" aria-label="هديتنا، إلى بداية الصفحة">
-            <Image src={siteConfig.logoPath} alt="" width={42} height={42} priority />
-            <span>{siteConfig.brandName}</span>
+            <Image src={siteConfig.logoPath} alt="هديتنا Hedytna" width={100} height={88} priority />
           </a>
           <nav className="header-actions" aria-label="روابط الطلب">
             <button type="button" className="header-cart" onClick={() => setCartOpen(true)} aria-label={`السلة، ${cartItems.length} منتجات`}><ShoppingCart size={18} /><span>السلة</span><b>{cartItems.length}</b></button>
@@ -118,7 +117,7 @@ export default function HomePage() {
         <OrderForm offerActive={!expired} priceShown={shownPrice} cartItems={cartItems} />
       </section>
 
-      <footer className="site-footer page-container"><a className="brand-lockup" href="#top"><Image src={siteConfig.logoPath} alt="" width={35} height={35} /><span>{siteConfig.brandName}</span></a><p>تفاصيل صغيرة، وفرحة كبيرة.</p><span className="footer-note">بياناتك بنستخدمها لتأكيد طلبك وتوصيله فقط.</span></footer>
+      <footer className="site-footer page-container"><a className="brand-lockup" href="#top" aria-label="هديتنا Hedytna، إلى بداية الصفحة"><Image src={siteConfig.logoPath} alt="هديتنا Hedytna" width={76} height={66} /></a><p>تفاصيل صغيرة، وفرحة كبيرة.</p><span className="footer-note">بياناتك بنستخدمها لتأكيد طلبك وتوصيله فقط.</span></footer>
       <a className="sticky-cta" href="#order">اطلب هديتك الآن <ArrowLeft size={18} /></a>
       {cartNotice && <div className="cart-toast" role="status"><span className="cart-toast-check"><Check size={17} /></span><span>تمت الإضافة بنجاح إلى السلة</span></div>}
       {cartOpen && <CartPanel items={cartItems} onClose={() => setCartOpen(false)} onRemove={(itemIndex) => setCartItems((items) => items.filter((_, index) => index !== itemIndex))} onCheckout={goToOrderForm} />}

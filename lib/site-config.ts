@@ -1,6 +1,6 @@
 export const siteConfig = {
   brandName: "هديتنا",
-  logoPath: "/logo.svg",
+  logoPath: "/images/hadeyetna-logo.png",
   priceOriginal: 319,
   priceDiscounted: 319,
   currency: "جنيه",
