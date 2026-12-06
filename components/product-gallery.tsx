@@ -2,19 +2,24 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, ImageOff } from "lucide-react";
-import { siteConfig } from "@/lib/site-config";
+import { ChevronLeft, ChevronRight, ImageOff, ShoppingCart } from "lucide-react";
 
-export function ProductGallery() {
+const productPhotos = Array.from({ length: 8 }, (_, index) => ({
+  src: `/images/slider/gift-${index + 1}.jpeg`,
+  alt: `صورة منتجات هديتنا ${index + 1}`,
+}));
+
+export function ProductGallery({ onAddToCart }: { onAddToCart: (imageIndex: number) => void }) {
   const [active, setActive] = useState(0);
   const [failed, setFailed] = useState<Record<string, boolean>>({});
   const [paused, setPaused] = useState(false);
-  const image = siteConfig.galleryImages[active];
-  const change = (delta: number) => setActive((current) => (current + delta + siteConfig.galleryImages.length) % siteConfig.galleryImages.length);
+  const image = productPhotos[active];
+  const displayOnly = active === 3 || active === 4;
+  const change = (delta: number) => setActive((current) => (current + delta + productPhotos.length) % productPhotos.length);
 
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => setActive((current) => (current + 1) % siteConfig.galleryImages.length), 5200);
+    const timer = window.setInterval(() => setActive((current) => (current + 1) % productPhotos.length), 5200);
     return () => window.clearInterval(timer);
   }, [paused]);
 
@@ -29,10 +34,11 @@ export function ProductGallery() {
           <Image key={image.src} src={image.src} alt={image.alt} fill priority={active === 0} sizes="(max-width: 760px) 92vw, 500px" className="gallery-photo" onError={() => setFailed((state) => ({ ...state, [image.src]: true }))} />}
         <button className="gallery-arrow gallery-prev" aria-label="الصورة السابقة" onClick={() => change(-1)}><ChevronRight size={19} /></button>
         <button className="gallery-arrow gallery-next" aria-label="الصورة التالية" onClick={() => change(1)}><ChevronLeft size={19} /></button>
-        <span className="gallery-count" dir="ltr">{active + 1} / {siteConfig.galleryImages.length}</span>
+        {!displayOnly && <button className="gallery-add-button" type="button" onClick={() => onAddToCart(active)}><ShoppingCart size={19} /><span>أضف الـ BOX للسلة</span></button>}
+        <span className="gallery-count" dir="ltr">{active + 1} / {productPhotos.length}</span>
       </div>
-      <div className="gallery-thumbnails" role="tablist" aria-label="اختاري صورة">
-        {siteConfig.galleryImages.map((item, index) => (
+      <div className="gallery-thumbnails" role="tablist" aria-label="اختار صورة">
+        {productPhotos.map((item, index) => (
           <button key={item.src} role="tab" aria-selected={index === active} aria-label={`عرض الصورة ${index + 1}`} className={`gallery-thumb ${index === active ? "is-active" : ""}`} onClick={() => setActive(index)}>
             {failed[item.src] ? <ImageOff size={18} /> : <Image src={item.src} alt="" fill sizes="76px" onError={() => setFailed((state) => ({ ...state, [item.src]: true }))} />}
           </button>

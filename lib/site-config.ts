@@ -1,10 +1,10 @@
 export const siteConfig = {
   brandName: "هديتنا",
   logoPath: "/logo.svg",
-  priceOriginal: 449,
-  priceDiscounted: 349,
+  priceOriginal: 319,
+  priceDiscounted: 319,
   currency: "جنيه",
-  deliveryFee: 20,
+  deliveryFee: 25,
   showDeliveryOnPage: true,
   deliveryAreas: ["القاهرة", "الجيزة", "6 أكتوبر", "الشيخ زايد"],
   countdown: {
@@ -14,16 +14,14 @@ export const siteConfig = {
     onExpire: "restore-original-price" as "restore-original-price" | "keep",
   },
   galleryImages: [
-    { src: "/images/hero-open-box.svg", alt: "بوكس هديتنا مفتوح وداخله هدية الصلاة والسبحة والمبخرة" },
-    { src: "/images/hero-gift-box.svg", alt: "بوكس هديتنا الأخضر بتغليف هدية ولمسة هلال" },
-    { src: "/images/hero-arrangement.svg", alt: "تفاصيل سجادة الصلاة والسبحة والبخور في البوكس" },
+    ...Array.from({ length: 8 }, (_, index) => ({ src: `/images/slider/gift-${index + 1}.jpeg`, alt: `صورة منتجات هديتنا ${index + 1}` })),
   ],
 };
 
 export const products = [
   { name: "سجادة صلاة", description: "لسجدة ووقت هادي في يومك.", image: "/images/items/prayer-mat.svg" },
   { name: "سبحة", description: "للذكر والتسبيح في رمضان.", image: "/images/items/tasbih.svg" },
-  { name: "مصلية", description: "قطعة أساسية ضمن هدية الصلاة.", image: "/images/items/prayer-dress.svg" },
-  { name: "مبخرة", description: "لمسة رمضانية لطيفة للبيت.", image: "/images/items/incense-burner.svg" },
-  { name: "بخور", description: "يكمل أجواء البوكس الرمضاني.", image: "/images/items/incense.svg" },
+  { name: "مصحف", description: "رفيق للتلاوة والتدبر في رمضان.", image: "/images/items/quran.svg" },
+  { name: "مسك", description: "رائحة جميلة تضيف لمسة من الانتعاش.", image: "/images/items/incense.svg" },
+  { name: "فانوس رمضان", description: "زينة رمضانية تنوّر أجواء البيت.", image: "/images/items/incense-burner.svg" },
 ];
