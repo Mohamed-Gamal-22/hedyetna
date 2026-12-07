@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { createPortal } from "react-dom";
 import { ArrowLeft, Check, LoaderCircle, MapPin, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import { normalizeDigits } from "@/lib/validation";
@@ -21,10 +22,11 @@ function validate(values: FormValues) {
 export function OrderForm({ offerActive, priceShown, cartItems }: { offerActive: boolean; priceShown: number; cartItems: number[] }) {
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof FormValues, string>>>({});
-  const [status, setStatus] = useState<"idle" | "handoff">("idle");
-  const [whatsAppUrl, setWhatsAppUrl] = useState("");
   const [locationStatus, setLocationStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
   const [cartError, setCartError] = useState(false);
+  const [whatsAppUrl, setWhatsAppUrl] = useState("");
+  const boxesSubtotal = cartItems.length * priceShown;
+  const orderTotal = boxesSubtotal + siteConfig.deliveryFee;
 
   function requestLocation() {
     startCheckout();
@@ -60,28 +62,28 @@ export function OrderForm({ offerActive, priceShown, cartItems }: { offerActive:
     if (Object.keys(nextErrors).length) return;
     const lines = [
       "طلب جديد من هديتنا",
-      `عدد الصور المختارة: ${cartItems.length}`,
-      ...(cartItems.length ? ["صور المنتجات المختارة:", ...cartItems.map((imageIndex, itemIndex) => `${itemIndex + 1}. ${window.location.origin}/images/slider/gift-${imageIndex + 1}.jpeg`)] : ["لم تتم إضافة صور للسلة"]),
+      `عدد البوكسات: ${cartItems.length}`,
+      `سعر البوكس الواحد: ${priceShown} ${siteConfig.currency}`,
+      "البوكسات المختارة:",
+      ...cartItems.map((imageIndex, itemIndex) => `بوكس رقم ${imageIndex + 1} (${itemIndex + 1}): ${window.location.origin}/images/slider/gift-${imageIndex + 1}.jpeg`),
       `الاسم: ${values.name.trim()}`,
       `العنوان: ${values.address.trim()}`,
       `موقع العنوان: ${values.location.trim() || "لم تتم مشاركة الموقع"}`,
       `رقم الموبايل: ${normalizeDigits(values.phone)}`,
       `رقم موبايل آخر: ${values.phone2 ? normalizeDigits(values.phone2) : "غير مضاف"}`,
-      `السعر: ${priceShown} ${siteConfig.currency}`,
+      `إجمالي سعر البوكسات (${cartItems.length} × ${priceShown}): ${boxesSubtotal} ${siteConfig.currency}`,
       `التوصيل: ${siteConfig.deliveryFee} ${siteConfig.currency}`,
-      `الإجمالي: ${priceShown + siteConfig.deliveryFee} ${siteConfig.currency}`,
+      `الإجمالي النهائي: ${orderTotal} ${siteConfig.currency}`,
     ];
     const url = `https://wa.me/201148948425?text=${encodeURIComponent(lines.join("\n"))}`;
     setWhatsAppUrl(url);
-    setStatus("handoff");
-    window.open(url, "_blank", "noopener,noreferrer");
   }
 
   return (
     <section id="order" className="order-card" aria-labelledby="order-title">
-      {status === "handoff" ? <div className="success-state"><span className="success-icon"><Check size={30} /></span><p className="eyebrow">بياناتك جاهزة</p><h2 id="order-title">كمّل طلبك على واتساب</h2><p>فتحنا رسالة فيها بيانات الطلب. اضغط «إرسال» في واتساب عشان توصلك.</p><a className="button button-primary submit-button" href={whatsAppUrl} target="_blank" rel="noreferrer">افتح واتساب وأرسل الطلب <ArrowLeft size={18} /></a><button type="button" className="edit-order-button" onClick={() => setStatus("idle")}>مراجعة البيانات</button></div> : <>
+      <>
         <div className="order-heading"><span className="order-icon"><ShieldCheck size={22} /></span><div><p className="eyebrow">خطوة أخيرة</p><h2 id="order-title">املا بياناتك وإحنا هنكلمك نأكد الطلب</h2></div></div>
-        <p className="cart-summary">في السلة <strong>{cartItems.length}</strong> صور منتجات مختارة</p>
+        <p className="cart-summary">في السلة <strong>{cartItems.length}</strong> بوكسات مختارة</p>
         <form onSubmit={submit} noValidate>
           {cartError && <p className="form-alert" role="alert">ضيف الـ BOX للسلة الأول قبل ما تبعت الطلب.</p>}
           <div className="field"><label htmlFor="name">الاسم <span>*</span></label><input id="name" name="name" autoComplete="name" required value={values.name} onFocus={() => startCheckout()} onChange={(event) => update("name", event.target.value)} aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-error" : undefined} placeholder="اكتب اسمك" />{errors.name && <small id="name-error" className="field-error">{errors.name}</small>}</div>
@@ -89,11 +91,22 @@ export function OrderForm({ offerActive, priceShown, cartItems }: { offerActive:
           <div className="field"><label>لوكيشن العنوان <span className="optional">اختياري</span></label><button className="location-button" type="button" onClick={requestLocation} disabled={locationStatus === "loading"}>{locationStatus === "loading" ? <LoaderCircle className="spin" size={18} /> : <MapPin size={18} />}{locationStatus === "loading" ? "بنحدد موقعك الحالي…" : locationStatus === "ready" ? "تم تحديد موقعك" : "مشاركة موقعي الحالي"}</button><small className={`location-hint${locationStatus === "error" ? " location-error" : ""}`} aria-live="polite">{locationStatus === "error" ? "تعذر الوصول للموقع. اسمح للموقع باستخدام موقعك وحاول مرة أخرى." : locationStatus === "ready" ? "هنرسل رابط موقعك مع بيانات الطلب على واتساب." : "اضغط واسمح للمتصفح بالوصول لموقعك الحالي."}</small></div>
           <div className="field"><label htmlFor="phone">رقم الموبايل <span>*</span></label><input id="phone" name="tel" type="tel" inputMode="numeric" autoComplete="tel-national" required value={values.phone} onFocus={() => startCheckout()} onChange={(event) => update("phone", event.target.value)} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "phone-error" : undefined} placeholder="01xxxxxxxxx" dir="ltr" />{errors.phone && <small id="phone-error" className="field-error">{errors.phone}</small>}</div>
           <div className="field"><label htmlFor="phone2">رقم موبايل آخر <span className="optional">اختياري</span></label><input id="phone2" name="tel-national" type="tel" inputMode="numeric" autoComplete="tel-national" value={values.phone2} onFocus={() => startCheckout()} onChange={(event) => update("phone2", event.target.value)} aria-invalid={!!errors.phone2} aria-describedby={errors.phone2 ? "phone2-error" : undefined} placeholder="01xxxxxxxxx" dir="ltr" />{errors.phone2 && <small id="phone2-error" className="field-error">{errors.phone2}</small>}</div>
-          <button type="submit" className="button button-primary submit-button">متابعة على واتساب <ArrowLeft size={18} /></button>
-          {siteConfig.showDeliveryOnPage && <p className="delivery-total">التوصيل {siteConfig.deliveryFee} جنيه <span>•</span> الإجمالي {priceShown + siteConfig.deliveryFee} جنيه</p>}
+          <button type="submit" className="button button-primary submit-button">اطلب الآن <ArrowLeft size={18} /></button>
+          {siteConfig.showDeliveryOnPage && <div className="delivery-total"><p>عدد البوكسات <b>{cartItems.length}</b> × سعر البوكس {priceShown} = <b>{boxesSubtotal} جنيه</b></p><p>التوصيل <b>{siteConfig.deliveryFee} جنيه</b> (مرة واحدة)</p><p className="order-final-total">الإجمالي النهائي <b>{orderTotal} جنيه</b></p></div>}
           <p className="privacy-note">بياناتك بنستخدمها لتأكيد الطلب وتوصيله فقط.</p>
         </form>
-      </>}
+      </>
+      {whatsAppUrl && createPortal(
+        <div className="order-confirm-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setWhatsAppUrl(""); }}>
+          <section className="order-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="order-confirm-title" dir="rtl">
+            <span className="order-confirm-icon"><Check size={28} /></span>
+            <p className="eyebrow">هديتنا</p>
+            <h2 id="order-confirm-title">تم حجز الطلب</h2>
+            <p className="order-confirm-instructions">لإكمال عملية الشراء، برجاء المتابعة إلى واتساب.</p>
+            <a className="button button-primary order-confirm-submit" href={whatsAppUrl}>المتابعة إلى واتساب <ArrowLeft size={18} /></a>
+            <button className="order-confirm-edit" type="button" onClick={() => setWhatsAppUrl("")}>مراجعة البيانات</button>
+          </section>
+        </div>, document.body)}
     </section>
   );
 }

@@ -97,7 +97,7 @@ export default function HomePage() {
               <span className="countdown-label"><Clock3 size={15} /> العرض ينتهي بعد</span>
               {clock ? <div className="countdown" dir="ltr"><span><b>{String(clock.hours).padStart(2, "0")}</b><small>ساعة</small></span><i>:</i><span><b>{String(clock.minutes).padStart(2, "0")}</b><small>دقيقة</small></span><i>:</i><span><b>{String(clock.seconds).padStart(2, "0")}</b><small>ثانية</small></span></div> : <div className="countdown-skeleton" />}
             </div>}
-            {siteConfig.showDeliveryOnPage && <p className="hero-delivery">التوصيل {arabicDigits(String(siteConfig.deliveryFee))} جنيه <span>•</span> الإجمالي {arabicDigits(String(shownPrice + siteConfig.deliveryFee))} جنيه</p>}
+            {siteConfig.showDeliveryOnPage && <p className="hero-delivery">التوصيل {arabicDigits(String(siteConfig.deliveryFee))} جنيه{cartItems.length > 0 && <> <span>•</span> إجمالي {arabicDigits(String(cartItems.length))} بوكس {arabicDigits(String(cartItems.length * shownPrice + siteConfig.deliveryFee))} جنيه</>}</p>}
             <div className="hero-cta-static"><Check size={19} /> اطلب دلوقتي وادفع عند الاستلام</div>
           </div>
           <div className="hero-visual"><span className="visual-halo" /><span className="visual-stamp"><Gift size={17} /> لمّة رمضان</span><ProductGallery onAddToCart={addImageToCart} /><span className="floating-note"><Heart size={15} fill="currentColor" /> من هديتنا ليك</span></div>

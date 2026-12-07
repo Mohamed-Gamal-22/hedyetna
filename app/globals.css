@@ -192,8 +192,20 @@ button { border-color: transparent; background-image: var(--button-surface, line
 .form-alert { margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; background: #fae9e3; color: #963f32; font-size: 13px; }
 .submit-button { width: 100%; min-height: 56px; margin-top: 3px; border-radius: 13px; }
 .submit-button:disabled { opacity: .7; cursor: wait; }
-.delivery-total { margin: 10px 0 0; color: #65756a; text-align: center; font-size: 13px; }
-.delivery-total span { margin-inline: 4px; color: #bd8363; }
+.delivery-total { display: grid; gap: 5px; margin: 10px 0 0; color: #65756a; text-align: center; font-size: 13px; }
+.delivery-total p { margin: 0; }
+.delivery-total b { color: #385548; }
+.delivery-total .order-final-total { margin-top: 3px; padding-top: 8px; border-top: 1px solid #e8dfcf; color: #294d3f; font-weight: 700; }
+.delivery-total .order-final-total b { color: #a66b4f; font-size: 16px; }
+.order-confirm-backdrop { position: fixed; z-index: 120; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(8,22,18,.68); backdrop-filter: blur(7px); animation: cart-fade-in .2s ease-out; }
+.order-confirm-dialog { display: grid; justify-items: center; width: min(100%, 430px); padding: 34px 28px 25px; border: 4px solid transparent; border-radius: 25px; background: linear-gradient(#fffdf7,#fffdf7) padding-box, conic-gradient(from var(--card-border-angle, 0deg), #d7a28d, #e5c98e, #8bb6a0, #95b6c7, #c7a0c9, #d7a28d) border-box; animation: card-border-glow 9s linear infinite, cart-toast-in .25s ease-out; text-align: center; box-shadow: 0 22px 65px rgba(0,0,0,.3); }
+.order-confirm-icon { display: grid; width: 62px; height: 62px; margin-bottom: 15px; place-items: center; border: 2px solid #b8d2b7; border-radius: 50%; background: #e8f2e6; color: #347151; box-shadow: 0 0 0 7px rgba(232,242,230,.6); }
+.order-confirm-dialog .eyebrow { margin-bottom: 4px; }
+.order-confirm-dialog h2 { margin: 0; color: #294d3f; font: 700 25px/1.5 var(--font-cairo); }
+.order-confirm-dialog > p:not(.eyebrow) { max-width: 350px; margin: 10px 0 21px; padding: 12px 16px; border: 1px solid #e5d2ae; border-radius: 13px; background: #fbf4e7; color: #294d3f; font-size: 16px; font-weight: 700; line-height: 1.8; }
+.order-confirm-submit { width: 100%; min-height: 58px; border: 5px solid transparent; border-radius: 15px; background: linear-gradient(#fff, #fff) padding-box, conic-gradient(from var(--card-border-angle, 0deg), #d7a28d, #e5c98e, #8bb6a0, #95b6c7, #c7a0c9, #d7a28d) border-box; color: #173e34; font-size: 16px; font-weight: 800; animation: card-border-glow 9s linear infinite; box-shadow: 0 9px 26px rgba(213,167,128,.3), inset 0 1px rgba(255,255,255,.8); }
+.order-confirm-submit:hover { transform: translateY(-2px); box-shadow: 0 13px 30px rgba(213,167,128,.4), inset 0 1px rgba(255,255,255,.8); }
+.order-confirm-edit { margin-top: 10px; padding: 7px 14px; border: 0; background: transparent; color: #61766a; font-size: 13px; cursor: pointer; }
 .privacy-note { margin: 11px 0 0; color: #999b91; text-align: center; font-size: 11px; }
 .success-state { display: grid; min-height: 310px; align-content: center; justify-items: center; text-align: center; }
 .success-icon { display: grid; width: 62px; height: 62px; margin-bottom: 15px; place-items: center; border-radius: 50%; background: #e7eee5; color: #367152; }
@@ -239,6 +251,8 @@ button { border-color: transparent; background-image: var(--button-surface, line
   .header-cart { min-height: 38px; gap: 5px; padding-inline: 8px; font-size: 11px; }
   .cart-panel { padding: 21px 16px; }
   .cart-toast { top: 12px; width: calc(100vw - 24px); padding: 10px 13px; font-size: 13px; }
+  .order-confirm-dialog { padding: 28px 19px 19px; border-radius: 21px; }
+  .order-confirm-dialog h2 { font-size: 22px; }
   .hero-content { grid-template-columns: 1fr; gap: 20px; padding-block: 26px 19px; }
   .hero-copy { max-width: none; }
   .hero-copy h1 { font-size: clamp(37px, 10vw, 51px); line-height: 1.37; }

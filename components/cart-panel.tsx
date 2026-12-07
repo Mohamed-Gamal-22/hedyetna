@@ -17,8 +17,8 @@ export function CartPanel({ items, onClose, onRemove, onCheckout }: {
       {items.length ? <>
         <div className="cart-items">{items.map((imageIndex, itemIndex) => <article className="cart-item" key={`${itemIndex}-${imageIndex}`}>
           <div className="cart-item-image"><Image src={photoPath(imageIndex)} alt={`صورة المنتج ${imageIndex + 1}`} fill sizes="76px" /></div>
-          <div className="cart-item-copy"><strong>اختيار صورة {imageIndex + 1}</strong><small>بوكس هديتنا</small></div>
-          <button className="cart-remove" type="button" onClick={() => onRemove(itemIndex)} aria-label={`حذف اختيار صورة ${imageIndex + 1}`}><Trash2 size={17} /></button>
+          <div className="cart-item-copy"><strong>اختيار بوكس رقم {imageIndex + 1}</strong><small>بوكس هديتنا</small></div>
+          <button className="cart-remove" type="button" onClick={() => onRemove(itemIndex)} aria-label={`حذف بوكس رقم ${imageIndex + 1}`}><Trash2 size={17} /></button>
         </article>)}</div>
         <button className="button button-primary cart-checkout" type="button" onClick={onCheckout}>متابعة إلى الفورم <ArrowLeft size={18} /></button>
       </> : <div className="cart-empty"><span>سلتك لسه فاضية</span><p>اختار صورة البوكس واضغط «أضف الـ BOX للسلة».</p><button className="button button-primary" type="button" onClick={onClose}>اختار صورك</button></div>}
