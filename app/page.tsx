@@ -118,7 +118,6 @@ export default function HomePage() {
       </section>
 
       <footer className="site-footer page-container"><a className="brand-lockup" href="#top" aria-label="هديتنا Hedytna، إلى بداية الصفحة"><Image src={siteConfig.logoPath} alt="هديتنا Hedytna" width={76} height={66} /></a><p>تفاصيل صغيرة، وفرحة كبيرة.</p><span className="footer-note">بياناتك بنستخدمها لتأكيد طلبك وتوصيله فقط.</span></footer>
-      <a className="sticky-cta" href="#order">اطلب هديتك الآن <ArrowLeft size={18} /></a>
       {cartNotice && <div className="cart-toast" role="status"><span className="cart-toast-check"><Check size={17} /></span><span>تمت الإضافة بنجاح إلى السلة</span></div>}
       {cartOpen && <CartPanel items={cartItems} onClose={() => setCartOpen(false)} onRemove={(itemIndex) => setCartItems((items) => items.filter((_, index) => index !== itemIndex))} onCheckout={goToOrderForm} />}
     </main>
