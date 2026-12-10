@@ -12,8 +12,8 @@ const tajawal = localFont({ src: [
 ], variable: "--font-tajawal", display: "swap", fallback: ["Tahoma", "Arial", "sans-serif"] });
 
 export const metadata: Metadata = {
-  title: "هديتنا | بوكس رمضان اللي يفرّح القلب",
-  description: "هدية رمضانية تجمع سجادة الصلاة والسبحة والمصحف والمسك وفانوس رمضان في بوكس واحد.",
+  title: "هديتنا | هدايا بتفرّح القلب",
+  description: "اكتشف منتجات هديتنا واختر هديتك المفضلة.",
   applicationName: siteConfig.brandName,
 };
 
